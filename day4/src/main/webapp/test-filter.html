@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>筛选功能测试页面</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 1200px;
+            margin: 50px auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .test-section {
+            background: white;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .filter-row {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+        .filter-item {
+            flex: 1;
+            min-width: 200px;
+        }
+        .filter-item label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        .filter-item input,
+        .filter-item select {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+        .btn {
+            background: #007bff;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        .btn:hover { background: #0056b3; }
+        .btn-outline {
+            background: transparent;
+            color: #007bff;
+            border: 1px solid #007bff;
+        }
+        .btn-outline:hover {
+            background: #007bff;
+            color: white;
+        }
+        .status {
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 4px;
+        }
+        .success { background-color: #d4edda; color: #155724; }
+        .error { background-color: #f8d7da; color: #721c24; }
+        .info { background-color: #d1ecf1; color: #0c5460; }
+        .log {
+            background: #f8f9fa;
+            border: 1px solid #dee2e6;
+            border-radius: 4px;
+            padding: 10px;
+            margin: 10px 0;
+            max-height: 300px;
+            overflow-y: auto;
+            font-family: monospace;
+            font-size: 12px;
+        }
+        .result-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        .result-table th,
+        .result-table td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: left;
+        }
+        .result-table th {
+            background-color: #f2f2f2;
+            font-weight: bold;
+        }
+        .result-table tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+    </style>
+</head>
+<body>
+    <h1>🔍 筛选功能测试页面</h1>
+    
+    <div class="test-section">
+        <h2>员工筛选测试</h2>
+        <div class="filter-row">
+            <div class="filter-item">
+                <label>姓名筛选</label>
+                <input type="text" id="emp-name-filter" placeholder="输入姓名搜索">
+            </div>
+            <div class="filter-item">
+                <label>部门筛选</label>
+                <select id="emp-dept-filter">
+                    <option value="">全部部门</option>
+                </select>
+            </div>
+            <div class="filter-item">
+                <label>状态筛选</label>
+                <select id="emp-status-filter">
+                    <option value="">全部状态</option>
+                    <option value="active">在职</option>
+                    <option value="inactive">离职</option>
+                    <option value="on_leave">休假</option>
+                </select>
+            </div>
+            <div class="filter-item">
+                <label>性别筛选</label>
+                <select id="emp-gender-filter">
+                    <option value="">全部性别</option>
+                    <option value="male">男</option>
+                    <option value="female">女</option>
+                </select>
+            </div>
+        </div>
+        <button class="btn" onclick="testEmployeeFilter()">测试员工筛选</button>
+        <button class="btn btn-outline" onclick="clearEmployeeFilters()">清空筛选</button>
+        <div id="emp-result"></div>
+    </div>
+    
+    <div class="test-section">
+        <h2>部门筛选测试</h2>
+        <div class="filter-row">
+            <div class="filter-item">
+                <label>部门名称筛选</label>
+                <input type="text" id="dept-name-filter" placeholder="输入部门名称搜索">
+            </div>
+        </div>
+        <button class="btn" onclick="testDepartmentFilter()">测试部门筛选</button>
+        <button class="btn btn-outline" onclick="clearDepartmentFilters()">清空筛选</button>
+        <div id="dept-result"></div>
+    </div>
+    
+    <div class="test-section">
+        <h2>客户筛选测试</h2>
+        <div class="filter-row">
+            <div class="filter-item">
+                <label>客户名称筛选</label>
+                <input type="text" id="cust-name-filter" placeholder="输入客户名称搜索">
+            </div>
+            <div class="filter-item">
+                <label>联系人筛选</label>
+                <input type="text" id="cust-contact-filter" placeholder="输入联系人搜索">
+            </div>
+            <div class="filter-item">
+                <label>状态筛选</label>
+                <select id="cust-status-filter">
+                    <option value="">全部状态</option>
+                    <option value="active">合作中</option>
+                    <option value="inactive">已终止</option>
+                    <option value="pending">洽谈中</option>
+                </select>
+            </div>
+            <div class="filter-item">
+                <label>电话筛选</label>
+                <input type="text" id="cust-phone-filter" placeholder="输入电话搜索">
+            </div>
+        </div>
+        <button class="btn" onclick="testCustomerFilter()">测试客户筛选</button>
+        <button class="btn btn-outline" onclick="clearCustomerFilters()">清空筛选</button>
+        <div id="cust-result"></div>
+    </div>
+    
+    <div class="test-section">
+        <h2>调试日志</h2>
+        <div id="debug-log" class="log"></div>
+        <button class="btn btn-outline" onclick="clearLog()">清除日志</button>
+    </div>
+
+    <script>
+        const API_BASE_URL = 'http://localhost:8080/api';
+        
+        // 调试日志
+        function log(message, type = 'info') {
+            const logDiv = document.getElementById('debug-log');
+            const timestamp = new Date().toLocaleTimeString();
+            const logEntry = document.createElement('div');
+            logEntry.innerHTML = `[${timestamp}] ${message}`;
+            logDiv.appendChild(logEntry);
+            logDiv.scrollTop = logDiv.scrollHeight;
+        }
+        
+        // 测试员工筛选
+        async function testEmployeeFilter() {
+            log('开始测试员工筛选...');
+            
+            const nameFilter = document.getElementById('emp-name-filter').value;
+            const deptFilter = document.getElementById('emp-dept-filter').value;
+            const statusFilter = document.getElementById('emp-status-filter').value;
+            const genderFilter = document.getElementById('emp-gender-filter').value;
+            
+            log(`筛选条件: 姓名=${nameFilter}, 部门=${deptFilter}, 状态=${statusFilter}, 性别=${genderFilter}`);
+            
+            try {
+                const params = new URLSearchParams();
+                params.append('page', '0');
+                params.append('size', '1000');
+                
+                if (nameFilter && nameFilter.trim()) params.append('name', nameFilter.trim());
+                if (deptFilter && deptFilter.trim()) params.append('departmentId', deptFilter);
+                if (statusFilter && statusFilter.trim()) params.append('status', statusFilter);
+                if (genderFilter && genderFilter.trim()) params.append('gender', genderFilter);
+                
+                const url = `${API_BASE_URL}/employees?${params.toString()}`;
+                log(`请求URL: ${url}`);
+                
+                const response = await fetch(url);
+                if (!response.ok) {
+                    throw new Error(`HTTP错误: ${response.status} ${response.statusText}`);
+                }
+                
+                const data = await response.json();
+                log(`响应数据: ${JSON.stringify(data)}`);
+                
+                const employees = data.content || data;
+                log(`筛选结果: 找到 ${employees.length} 条员工记录`);
+                
+                // 显示结果
+                displayEmployeeResults(employees);
+                
+            } catch (error) {
+                log(`员工筛选失败: ${error.message}`, 'error');
+                document.getElementById('emp-result').innerHTML = `<div class="status error">筛选失败: ${error.message}</div>`;
+            }
+        }
+        
+        // 测试部门筛选
+        async function testDepartmentFilter() {
+            log('开始测试部门筛选...');
+            
+            const nameFilter = document.getElementById('dept-name-filter').value;
+            log(`部门筛选条件: 名称=${nameFilter}`);
+            
+            try {
+                const params = new URLSearchParams();
+                params.append('page', '0');
+                params.append('size', '1000');
+                
+                if (nameFilter && nameFilter.trim()) params.append('departmentName', nameFilter.trim());
+                
+                const url = `${API_BASE_URL}/departments?${params.toString()}`;
+                log(`请求URL: ${url}`);
+                
+                const response = await fetch(url);
+                if (!response.ok) {
+                    throw new Error(`HTTP错误: ${response.status} ${response.statusText}`);
+                }
+                
+                const data = await response.json();
+                log(`响应数据: ${JSON.stringify(data)}`);
+                
+                const departments = data.content || data;
+                log(`筛选结果: 找到 ${departments.length} 条部门记录`);
+                
+                // 显示结果
+                displayDepartmentResults(departments);
+                
+            } catch (error) {
+                log(`部门筛选失败: ${error.message}`, 'error');
+                document.getElementById('dept-result').innerHTML = `<div class="status error">筛选失败: ${error.message}</div>`;
+            }
+        }
+        
+        // 测试客户筛选
+        async function testCustomerFilter() {
+            log('开始测试客户筛选...');
+            
+            const nameFilter = document.getElementById('cust-name-filter').value;
+            const contactFilter = document.getElementById('cust-contact-filter').value;
+            const statusFilter = document.getElementById('cust-status-filter').value;
+            const phoneFilter = document.getElementById('cust-phone-filter').value;
+            
+            log(`客户筛选条件: 名称=${nameFilter}, 联系人=${contactFilter}, 状态=${statusFilter}, 电话=${phoneFilter}`);
+            
+            try {
+                const params = new URLSearchParams();
+                params.append('page', '0');
+                params.append('size', '1000');
+                
+                if (nameFilter && nameFilter.trim()) params.append('customerName', nameFilter.trim());
+                if (contactFilter && contactFilter.trim()) params.append('contactPerson', contactFilter.trim());
+                if (statusFilter && statusFilter.trim()) params.append('status', statusFilter);
+                if (phoneFilter && phoneFilter.trim()) params.append('phone', phoneFilter.trim());
+                
+                const url = `${API_BASE_URL}/customers?${params.toString()}`;
+                log(`请求URL: ${url}`);
+                
+                const response = await fetch(url);
+                if (!response.ok) {
+                    throw new Error(`HTTP错误: ${response.status} ${response.statusText}`);
+                }
+                
+                const data = await response.json();
+                log(`响应数据: ${JSON.stringify(data)}`);
+                
+                const customers = data.content || data;
+                log(`筛选结果: 找到 ${customers.length} 条客户记录`);
+                
+                // 显示结果
+                displayCustomerResults(customers);
+                
+            } catch (error) {
+                log(`客户筛选失败: ${error.message}`, 'error');
+                document.getElementById('cust-result').innerHTML = `<div class="status error">筛选失败: ${error.message}</div>`;
+            }
+        }
+        
+        // 显示员工筛选结果
+        function displayEmployeeResults(employees) {
+            const resultDiv = document.getElementById('emp-result');
+            
+            if (employees.length === 0) {
+                resultDiv.innerHTML = '<div class="status info">没有找到匹配的员工记录</div>';
+                return;
+            }
+            
+            let html = `<div class="status success">找到 ${employees.length} 条员工记录</div>`;
+            html += '<table class="result-table">';
+            html += '<thead><tr><th>ID</th><th>姓名</th><th>年龄</th><th>性别</th><th>职位</th><th>部门ID</th><th>电话</th><th>状态</th></tr></thead>';
+            html += '<tbody>';
+            
+            employees.forEach(emp => {
+                html += `<tr>
+                    <td>${emp.id || 'N/A'}</td>
+                    <td>${emp.name || 'N/A'}</td>
+                    <td>${emp.age || 'N/A'}</td>
+                    <td>${emp.gender || 'N/A'}</td>
+                    <td>${emp.position || 'N/A'}</td>
+                    <td>${emp.departmentId || 'N/A'}</td>
+                    <td>${emp.phone || 'N/A'}</td>
+                    <td>${emp.status || 'N/A'}</td>
+                </tr>`;
+            });
+            
+            html += '</tbody></table>';
+            resultDiv.innerHTML = html;
+        }
+        
+        // 显示部门筛选结果
+        function displayDepartmentResults(departments) {
+            const resultDiv = document.getElementById('dept-result');
+            
+            if (departments.length === 0) {
+                resultDiv.innerHTML = '<div class="status info">没有找到匹配的部门记录</div>';
+                return;
+            }
+            
+            let html = `<div class="status success">找到 ${departments.length} 条部门记录</div>`;
+            html += '<table class="result-table">';
+            html += '<thead><tr><th>ID</th><th>部门名称</th><th>描述</th></tr></thead>';
+            html += '<tbody>';
+            
+            departments.forEach(dept => {
+                html += `<tr>
+                    <td>${dept.id || 'N/A'}</td>
+                    <td>${dept.departmentName || 'N/A'}</td>
+                    <td>${dept.description || 'N/A'}</td>
+                </tr>`;
+            });
+            
+            html += '</tbody></table>';
+            resultDiv.innerHTML = html;
+        }
+        
+        // 显示客户筛选结果
+        function displayCustomerResults(customers) {
+            const resultDiv = document.getElementById('cust-result');
+            
+            if (customers.length === 0) {
+                resultDiv.innerHTML = '<div class="status info">没有找到匹配的客户记录</div>';
+                return;
+            }
+            
+            let html = `<div class="status success">找到 ${customers.length} 条客户记录</div>`;
+            html += '<table class="result-table">';
+            html += '<thead><tr><th>ID</th><th>客户名称</th><th>联系人</th><th>电话</th><th>邮箱</th><th>状态</th></tr></thead>';
+            html += '<tbody>';
+            
+            customers.forEach(cust => {
+                html += `<tr>
+                    <td>${cust.id || 'N/A'}</td>
+                    <td>${cust.customerName || 'N/A'}</td>
+                    <td>${cust.contactPerson || 'N/A'}</td>
+                    <td>${cust.phone || 'N/A'}</td>
+                    <td>${cust.email || 'N/A'}</td>
+                    <td>${cust.status || 'N/A'}</td>
+                </tr>`;
+            });
+            
+            html += '</tbody></table>';
+            resultDiv.innerHTML = html;
+        }
+        
+        // 清空筛选器
+        function clearEmployeeFilters() {
+            document.getElementById('emp-name-filter').value = '';
+            document.getElementById('emp-dept-filter').value = '';
+            document.getElementById('emp-status-filter').value = '';
+            document.getElementById('emp-gender-filter').value = '';
+            document.getElementById('emp-result').innerHTML = '';
+            log('员工筛选器已清空');
+        }
+        
+        function clearDepartmentFilters() {
+            document.getElementById('dept-name-filter').value = '';
+            document.getElementById('dept-result').innerHTML = '';
+            log('部门筛选器已清空');
+        }
+        
+        function clearCustomerFilters() {
+            document.getElementById('cust-name-filter').value = '';
+            document.getElementById('cust-contact-filter').value = '';
+            document.getElementById('cust-status-filter').value = '';
+            document.getElementById('cust-phone-filter').value = '';
+            document.getElementById('cust-result').innerHTML = '';
+            log('客户筛选器已清空');
+        }
+        
+        function clearLog() {
+            document.getElementById('debug-log').innerHTML = '';
+        }
+        
+        // 页面加载时初始化部门筛选器选项
+        window.addEventListener('load', async function() {
+            log('页面加载完成，开始初始化...');
+            
+            try {
+                // 加载部门数据用于部门筛选器
+                const response = await fetch(`${API_BASE_URL}/departments?size=1000`);
+                if (response.ok) {
+                    const data = await response.json();
+                    const departments = data.content || data;
+                    
+                    const deptFilter = document.getElementById('emp-dept-filter');
+                    deptFilter.innerHTML = '<option value="">全部部门</option>';
+                    
+                    departments.forEach(dept => {
+                        const option = document.createElement('option');
+                        option.value = dept.id;
+                        option.textContent = dept.departmentName;
+                        deptFilter.appendChild(option);
+                    });
+                    
+                    log(`部门筛选器初始化完成，加载了 ${departments.length} 个部门`);
+                }
+            } catch (error) {
+                log(`初始化部门筛选器失败: ${error.message}`, 'error');
+            }
+            
+            log('页面初始化完成');
+        });
+    </script>
+</body>
+</html>
+
+
+
+

@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>登录调试页面</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .debug-section {
+            background: white;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .status {
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 4px;
+        }
+        .success { background-color: #d4edda; color: #155724; }
+        .error { background-color: #f8d7da; color: #721c24; }
+        .info { background-color: #d1ecf1; color: #0c5460; }
+        button {
+            background: #007bff;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        button:hover { background: #0056b3; }
+        .user-info {
+            background: #e9ecef;
+            padding: 15px;
+            border-radius: 4px;
+            margin: 10px 0;
+        }
+    </style>
+</head>
+<body>
+    <h1>🔍 登录调试页面</h1>
+    
+    <div class="debug-section">
+        <h2>当前状态</h2>
+        <div id="current-status" class="status info">正在检查...</div>
+        <div id="user-info" class="user-info" style="display: none;"></div>
+    </div>
+    
+    <div class="debug-section">
+        <h2>操作</h2>
+        <button onclick="checkLoginStatus()">检查登录状态</button>
+        <button onclick="clearUserData()">清除用户数据</button>
+        <button onclick="goToLogin()">跳转到登录页面</button>
+        <button onclick="goToMain()">跳转到主页</button>
+        <button onclick="simulateLogin()">模拟登录</button>
+    </div>
+    
+    <div class="debug-section">
+        <h2>调试信息</h2>
+        <div id="debug-log"></div>
+    </div>
+
+    <script>
+        // 调试日志
+        function log(message, type = 'info') {
+            const logDiv = document.getElementById('debug-log');
+            const timestamp = new Date().toLocaleTimeString();
+            const logEntry = document.createElement('div');
+            logEntry.className = `status ${type}`;
+            logEntry.innerHTML = `[${timestamp}] ${message}`;
+            logDiv.appendChild(logEntry);
+            logDiv.scrollTop = logDiv.scrollHeight;
+        }
+
+        // 检查登录状态
+        function checkLoginStatus() {
+            log('开始检查登录状态...');
+            const userStr = localStorage.getItem('user');
+            
+            if (userStr) {
+                try {
+                    const user = JSON.parse(userStr);
+                    if (user && user.username) {
+                        log(`✅ 用户已登录: ${user.username}`, 'success');
+                        document.getElementById('current-status').textContent = `已登录: ${user.username}`;
+                        document.getElementById('current-status').className = 'status success';
+                        
+                        // 显示用户信息
+                        const userInfo = document.getElementById('user-info');
+                        userInfo.style.display = 'block';
+                        userInfo.innerHTML = `
+                            <strong>用户信息:</strong><br>
+                            用户名: ${user.username}<br>
+                            角色: ${user.role || '未知'}<br>
+                            登录时间: ${new Date().toLocaleString()}
+                        `;
+                    } else {
+                        log('❌ 用户数据无效', 'error');
+                        document.getElementById('current-status').textContent = '用户数据无效';
+                        document.getElementById('current-status').className = 'status error';
+                        document.getElementById('user-info').style.display = 'none';
+                    }
+                } catch (e) {
+                    log(`❌ 解析用户数据失败: ${e.message}`, 'error');
+                    document.getElementById('current-status').textContent = '解析用户数据失败';
+                    document.getElementById('current-status').className = 'status error';
+                    document.getElementById('user-info').style.display = 'none';
+                }
+            } else {
+                log('❌ 用户未登录', 'error');
+                document.getElementById('current-status').textContent = '未登录';
+                document.getElementById('current-status').className = 'status error';
+                document.getElementById('user-info').style.display = 'none';
+            }
+        }
+
+        // 清除用户数据
+        function clearUserData() {
+            log('清除用户数据...');
+            localStorage.removeItem('user');
+            log('✅ 用户数据已清除', 'success');
+            checkLoginStatus();
+        }
+
+        // 跳转到登录页面
+        function goToLogin() {
+            log('跳转到登录页面...');
+            window.location.href = '/login.html';
+        }
+
+        // 跳转到主页
+        function goToMain() {
+            log('跳转到主页...');
+            window.location.href = '/index.html';
+        }
+
+        // 模拟登录
+        function simulateLogin() {
+            log('模拟登录...');
+            const mockUser = {
+                username: 'testuser',
+                role: 'admin',
+                id: 1
+            };
+            localStorage.setItem('user', JSON.stringify(mockUser));
+            log('✅ 模拟登录成功', 'success');
+            checkLoginStatus();
+        }
+
+        // 页面加载时自动检查
+        window.addEventListener('load', function() {
+            log('页面加载完成，开始检查...');
+            checkLoginStatus();
+        });
+
+        // 监听localStorage变化
+        window.addEventListener('storage', function(e) {
+            log(`localStorage变化: ${e.key} = ${e.newValue}`, 'info');
+            if (e.key === 'user') {
+                checkLoginStatus();
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>简单登录测试</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 500px;
+            margin: 50px auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .test-box {
+            background: white;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .status {
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 4px;
+        }
+        .success { background-color: #d4edda; color: #155724; }
+        .error { background-color: #f8d7da; color: #721c24; }
+        .info { background-color: #d1ecf1; color: #0c5460; }
+        button {
+            background: #007bff;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        button:hover { background: #0056b3; }
+        input {
+            width: 100%;
+            padding: 8px;
+            margin: 5px 0;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+    </style>
+</head>
+<body>
+    <h1>🔐 简单登录测试</h1>
+    
+    <div class="test-box">
+        <h3>当前状态</h3>
+        <div id="status" class="status info">检查中...</div>
+    </div>
+    
+    <div class="test-box">
+        <h3>登录测试</h3>
+        <input type="text" id="username" placeholder="用户名" value="admin">
+        <input type="password" id="password" placeholder="密码" value="admin123">
+        <input type="text" id="captcha" placeholder="验证码" value="1234">
+        <button onclick="testLogin()">测试登录</button>
+        <div id="result"></div>
+    </div>
+    
+    <div class="test-box">
+        <h3>操作</h3>
+        <button onclick="checkStatus()">检查状态</button>
+        <button onclick="clearData()">清除数据</button>
+        <button onclick="goToMain()">跳转主页</button>
+        <button onclick="goToLogin()">跳转登录页</button>
+    </div>
+
+    <script>
+        const API_BASE_URL = 'http://localhost:8080/api';
+        
+        // 检查状态
+        function checkStatus() {
+            const userStr = localStorage.getItem('user');
+            const statusDiv = document.getElementById('status');
+            
+            if (userStr) {
+                try {
+                    const user = JSON.parse(userStr);
+                    if (user && user.username) {
+                        statusDiv.textContent = `✅ 已登录: ${user.username}`;
+                        statusDiv.className = 'status success';
+                    } else {
+                        statusDiv.textContent = '❌ 用户数据无效';
+                        statusDiv.className = 'status error';
+                    }
+                } catch (e) {
+                    statusDiv.textContent = '❌ 解析用户数据失败';
+                    statusDiv.className = 'status error';
+                }
+            } else {
+                statusDiv.textContent = '❌ 未登录';
+                statusDiv.className = 'status error';
+            }
+        }
+        
+        // 测试登录
+        async function testLogin() {
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            const captcha = document.getElementById('captcha').value;
+            
+            if (!username || !password || !captcha) {
+                document.getElementById('result').innerHTML = '<div class="status error">请填写所有字段</div>';
+                return;
+            }
+            
+            const resultDiv = document.getElementById('result');
+            resultDiv.innerHTML = '<div class="status info">正在登录...</div>';
+            
+            try {
+                const response = await fetch(`${API_BASE_URL}/auth/login`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        username: username,
+                        password: password,
+                        captcha: captcha
+                    })
+                });
+                
+                if (!response.ok) {
+                    throw new Error(`HTTP错误! 状态: ${response.status}`);
+                }
+                
+                const result = await response.json();
+                
+                if (result.success) {
+                    localStorage.setItem('user', JSON.stringify(result.user));
+                    resultDiv.innerHTML = '<div class="status success">✅ 登录成功！3秒后跳转...</div>';
+                    checkStatus();
+                    
+                    // 3秒后跳转
+                    setTimeout(() => {
+                        window.location.href = '/index.html';
+                    }, 3000);
+                } else {
+                    resultDiv.innerHTML = `<div class="status error">❌ 登录失败: ${result.message}</div>`;
+                }
+            } catch (error) {
+                console.error('登录请求失败:', error);
+                resultDiv.innerHTML = `<div class="status error">❌ 网络错误: ${error.message}</div>`;
+            }
+        }
+        
+        // 清除数据
+        function clearData() {
+            localStorage.removeItem('user');
+            checkStatus();
+        }
+        
+        // 跳转主页
+        function goToMain() {
+            window.location.href = '/index.html';
+        }
+        
+        // 跳转登录页
+        function goToLogin() {
+            window.location.href = '/login.html';
+        }
+        
+        // 页面加载时检查状态
+        window.addEventListener('load', function() {
+            checkStatus();
+        });
+    </script>
+</body>
+</html>
+
+
+
+
+

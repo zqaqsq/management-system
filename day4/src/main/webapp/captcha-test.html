@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>验证码功能测试</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .test-section {
+            background: white;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .test-button {
+            background: #007bff;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        .test-button:hover {
+            background: #0056b3;
+        }
+        .result {
+            margin: 10px 0;
+            padding: 10px;
+            border-radius: 4px;
+        }
+        .success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        .error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        .info {
+            background: #d1ecf1;
+            color: #0c5460;
+            border: 1px solid #bee5eb;
+        }
+        .captcha-display {
+            font-family: monospace;
+            font-size: 18px;
+            font-weight: bold;
+            color: #333;
+            background: #f8f9fa;
+            padding: 10px;
+            border: 1px solid #dee2e6;
+            border-radius: 4px;
+            margin: 10px 0;
+        }
+    </style>
+</head>
+<body>
+    <h1>验证码功能测试页面</h1>
+    
+    <div class="test-section">
+        <h2>测试说明</h2>
+        <p>此页面用于测试验证码功能的修复效果：</p>
+        <ul>
+            <li>验证码验证失败时自动刷新</li>
+            <li>登录/注册失败时自动刷新验证码</li>
+            <li>登录和注册表单使用独立的验证码</li>
+            <li>验证码输入错误时清空输入框</li>
+        </ul>
+    </div>
+
+    <div class="test-section">
+        <h2>当前验证码状态</h2>
+        <div>
+            <strong>登录验证码:</strong>
+            <span id="login-captcha-display" class="captcha-display">未生成</span>
+        </div>
+        <div>
+            <strong>注册验证码:</strong>
+            <span id="register-captcha-display" class="captcha-display">未生成</span>
+        </div>
+        <button class="test-button" onclick="generateBothCaptchas()">生成两个验证码</button>
+        <button class="test-button" onclick="clearCaptchas()">清空验证码</button>
+    </div>
+
+    <div class="test-section">
+        <h2>验证码验证测试</h2>
+        <div>
+            <label>输入验证码:</label>
+            <input type="text" id="test-captcha-input" placeholder="输入验证码" maxlength="4">
+            <button class="test-button" onclick="testLoginCaptcha()">测试登录验证码</button>
+            <button class="test-button" onclick="testRegisterCaptcha()">测试注册验证码</button>
+        </div>
+        <div id="test-result"></div>
+    </div>
+
+    <div class="test-section">
+        <h2>模拟登录失败测试</h2>
+        <button class="test-button" onclick="simulateLoginFailure()">模拟登录失败</button>
+        <button class="test-button" onclick="simulateRegisterFailure()">模拟注册失败</button>
+        <div id="failure-test-result"></div>
+    </div>
+
+    <div class="test-section">
+        <h2>测试日志</h2>
+        <div id="test-log" style="background: #f8f9fa; padding: 10px; border-radius: 4px; max-height: 300px; overflow-y: auto; font-family: monospace; font-size: 12px;"></div>
+        <button class="test-button" onclick="clearLog()">清空日志</button>
+    </div>
+
+    <script>
+        let loginCaptcha = '';
+        let registerCaptcha = '';
+
+        function log(message) {
+            const logDiv = document.getElementById('test-log');
+            const timestamp = new Date().toLocaleTimeString();
+            logDiv.innerHTML += `[${timestamp}] ${message}<br>`;
+            logDiv.scrollTop = logDiv.scrollHeight;
+        }
+
+        function clearLog() {
+            document.getElementById('test-log').innerHTML = '';
+        }
+
+        function generateBothCaptchas() {
+            // 模拟生成验证码
+            const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+            
+            loginCaptcha = '';
+            registerCaptcha = '';
+            
+            for (let i = 0; i < 4; i++) {
+                loginCaptcha += chars.charAt(Math.floor(Math.random() * chars.length));
+                registerCaptcha += chars.charAt(Math.floor(Math.random() * chars.length));
+            }
+            
+            document.getElementById('login-captcha-display').textContent = loginCaptcha;
+            document.getElementById('register-captcha-display').textContent = registerCaptcha;
+            
+            log(`生成登录验证码: ${loginCaptcha}`);
+            log(`生成注册验证码: ${registerCaptcha}`);
+        }
+
+        function clearCaptchas() {
+            loginCaptcha = '';
+            registerCaptcha = '';
+            document.getElementById('login-captcha-display').textContent = '未生成';
+            document.getElementById('register-captcha-display').textContent = '未生成';
+            log('验证码已清空');
+        }
+
+        function validateCaptcha(inputCaptcha, formType) {
+            let currentCaptcha = formType === 'login' ? loginCaptcha : registerCaptcha;
+            const isValid = inputCaptcha.toUpperCase() === currentCaptcha.toUpperCase();
+            
+            log(`验证${formType}验证码: 输入=${inputCaptcha.toUpperCase()}, 当前=${currentCaptcha.toUpperCase()}, 结果=${isValid}`);
+            
+            return isValid;
+        }
+
+        function testLoginCaptcha() {
+            const input = document.getElementById('test-captcha-input').value.trim();
+            if (!input) {
+                showResult('请输入验证码', 'error');
+                return;
+            }
+            
+            if (!loginCaptcha) {
+                showResult('请先生成登录验证码', 'error');
+                return;
+            }
+            
+            const isValid = validateCaptcha(input, 'login');
+            
+            if (isValid) {
+                showResult('登录验证码验证成功！', 'success');
+            } else {
+                showResult('登录验证码验证失败，将自动刷新', 'error');
+                // 模拟自动刷新验证码
+                setTimeout(() => {
+                    generateBothCaptchas();
+                    showResult('验证码已自动刷新', 'info');
+                }, 1000);
+            }
+        }
+
+        function testRegisterCaptcha() {
+            const input = document.getElementById('test-captcha-input').value.trim();
+            if (!input) {
+                showResult('请输入验证码', 'error');
+                return;
+            }
+            
+            if (!registerCaptcha) {
+                showResult('请先生成注册验证码', 'error');
+                return;
+            }
+            
+            const isValid = validateCaptcha(input, 'register');
+            
+            if (isValid) {
+                showResult('注册验证码验证成功！', 'success');
+            } else {
+                showResult('注册验证码验证失败，将自动刷新', 'error');
+                // 模拟自动刷新验证码
+                setTimeout(() => {
+                    generateBothCaptchas();
+                    showResult('验证码已自动刷新', 'info');
+                }, 1000);
+            }
+        }
+
+        function simulateLoginFailure() {
+            if (!loginCaptcha) {
+                showFailureResult('请先生成登录验证码', 'error');
+                return;
+            }
+            
+            log('模拟登录失败，自动刷新验证码');
+            showFailureResult('模拟登录失败，验证码已自动刷新', 'info');
+            
+            // 模拟自动刷新验证码
+            setTimeout(() => {
+                generateBothCaptchas();
+                showFailureResult('验证码已自动刷新', 'success');
+            }, 1000);
+        }
+
+        function simulateRegisterFailure() {
+            if (!registerCaptcha) {
+                showFailureResult('请先生成注册验证码', 'error');
+                return;
+            }
+            
+            log('模拟注册失败，自动刷新验证码');
+            showFailureResult('模拟注册失败，验证码已自动刷新', 'info');
+            
+            // 模拟自动刷新验证码
+            setTimeout(() => {
+                generateBothCaptchas();
+                showFailureResult('验证码已自动刷新', 'success');
+            }, 1000);
+        }
+
+        function showResult(message, type) {
+            const resultDiv = document.getElementById('test-result');
+            resultDiv.innerHTML = `<div class="result ${type}">${message}</div>`;
+        }
+
+        function showFailureResult(message, type) {
+            const resultDiv = document.getElementById('failure-test-result');
+            resultDiv.innerHTML = `<div class="result ${type}">${message}</div>`;
+        }
+
+        // 页面加载时初始化
+        document.addEventListener('DOMContentLoaded', function() {
+            log('验证码测试页面已加载');
+            generateBothCaptchas();
+        });
+    </script>
+</body>
+</html>
+
+
+
+

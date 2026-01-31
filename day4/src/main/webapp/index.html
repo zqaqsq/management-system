@@ -1,0 +1,824 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>企业管理系统</title>
+    <!-- 引入自定义样式 -->
+    <link href="css/style.css" rel="stylesheet">
+    <!-- 引入极简样式 -->
+    <link href="css/minimal-style.css" rel="stylesheet">
+    <!-- 引入箭头图标 -->
+    <link href="css/arrow-icons.css" rel="stylesheet">
+</head>
+<body>
+    <!-- 加载提示 -->
+    <div id="loading-screen" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: #f5f7fa; display: flex; align-items: center; justify-content: center; z-index: 9999;">
+        <div style="text-align: center;">
+            <div style="font-size: 48px; margin-bottom: 20px;">🏢</div>
+            <div style="font-size: 24px; font-weight: bold; color: #165DFF; margin-bottom: 10px;">企业管理系统</div>
+            <div style="color: #666;">正在加载，请稍候...</div>
+        </div>
+    </div>
+
+    <!-- 侧边栏 -->
+    <aside class="sidebar" id="sidebar" style="display: none;">
+        <div class="sidebar-header">
+            <div class="sidebar-logo">
+                <i class="fa fa-cubes"></i>
+                <span class="logo-text">企业管理系统</span>
+            </div>
+            <button class="sidebar-toggle" id="sidebar-toggle">
+                <i class="fa fa-bars"></i>
+            </button>
+        </div>
+        
+        <nav class="sidebar-nav">
+            <!-- 员工管理 -->
+            <div class="nav-item">
+                <a href="#" class="nav-link active" data-target="employees">
+                    <i class="fa fa-users"></i>
+                    <span class="nav-link-text">员工管理</span>
+                    <i class="fa fa-angle-right nav-arrow"></i>
+                </a>
+                <div class="nav-submenu">
+                    <a href="#" class="submenu-item" data-action="add-employee">
+                        <span>新增员工</span>
+                    </a>
+                    <a href="#" class="submenu-item" data-action="edit-employee">
+                        <span>修改员工信息</span>
+                    </a>
+                    <a href="#" class="submenu-item" data-action="delete-employee">
+                        <span>根据id删除</span>
+                    </a>
+                    <a href="#" class="submenu-item" data-action="get-employee">
+                        <span>根据id查询</span>
+                    </a>
+                    <a href="#" class="submenu-item" data-action="list-employees">
+                        <span>分页查询</span>
+                    </a>
+                </div>
+            </div>
+            
+            <!-- 部门管理 -->
+            <div class="nav-item">
+                <a href="#" class="nav-link" data-target="departments">
+                    <i class="fa fa-sitemap"></i>
+                    <span class="nav-link-text">部门管理</span>
+                    <i class="fa fa-angle-down nav-arrow"></i>
+                </a>
+                <div class="nav-submenu">
+                    <a href="#" class="submenu-item" data-action="add-department">
+                        <span>新增部门</span>
+                    </a>
+                    <a href="#" class="submenu-item" data-action="edit-department">
+                        <span>修改部门</span>
+                    </a>
+                    <a href="#" class="submenu-item" data-action="delete-department">
+                        <span>根据id删除</span>
+                    </a>
+                    <a href="#" class="submenu-item" data-action="get-department">
+                        <span>根据id查询</span>
+                    </a>
+                    <a href="#" class="submenu-item" data-action="list-departments">
+                        <span>分页查询</span>
+                    </a>
+                </div>
+            </div>
+            
+            <!-- 客户管理 -->
+            <div class="nav-item">
+                <a href="#" class="nav-link" data-target="customers">
+                    <i class="fa fa-handshake-o"></i>
+                    <span class="nav-link-text">客户管理</span>
+                    <i class="fa fa-angle-down nav-arrow"></i>
+                </a>
+                <div class="nav-submenu">
+                    <a href="#" class="submenu-item" data-action="add-customer">
+                        <span>新增客户</span>
+                    </a>
+                    <a href="#" class="submenu-item active" data-action="edit-customer">
+                        <span>修改客户信息</span>
+                    </a>
+                    <a href="#" class="submenu-item" data-action="delete-customer">
+                        <span>根据id删除</span>
+                    </a>
+                    <a href="#" class="submenu-item" data-action="get-customer">
+                        <span>根据id查询</span>
+                    </a>
+                    <a href="#" class="submenu-item" data-action="list-customers">
+                        <span>分页查询</span>
+                    </a>
+                </div>
+            </div>
+            
+            <!-- 订单管理 -->
+            <div class="nav-item">
+                <a href="#" class="nav-link" data-target="orders">
+                    <i class="fa fa-shopping-cart"></i>
+                    <span class="nav-link-text">订单管理</span>
+                    <i class="fa fa-angle-down nav-arrow"></i>
+                </a>
+                <div class="nav-submenu">
+                    <a href="#" class="submenu-item" data-action="add-order">
+                        <span>新增订单</span>
+                    </a>
+                    <a href="#" class="submenu-item" data-action="edit-order">
+                        <span>修改订单信息</span>
+                    </a>
+                    <a href="#" class="submenu-item" data-action="delete-order">
+                        <span>根据id删除</span>
+                    </a>
+                    <a href="#" class="submenu-item" data-action="get-order">
+                        <span>根据id查询</span>
+                    </a>
+                    <a href="#" class="submenu-item" data-action="list-orders">
+                        <span>分页查询</span>
+                    </a>
+                </div>
+            </div>
+        </nav>
+    </aside>
+
+    <!-- 主内容区域 -->
+    <div class="main-content" id="main-content" style="display: none;">
+        <!-- 顶部导航 -->
+        <header class="header">
+            <div class="header-left">
+                <div class="header-search">
+                    <i class="fa fa-search"></i>
+                    <input type="text" placeholder="搜索..." id="search-input">
+                </div>
+            </div>
+            
+            <div class="header-right">
+                <div class="header-notification">
+                    <i class="fa fa-bell"></i>
+                    <span class="notification-badge">3</span>
+                </div>
+                <div class="header-user">
+                    <span>管理员</span>
+                    <div class="user-avatar">A</div>
+                    <button class="logout-btn" title="退出登录">
+                        <i class="fa fa-sign-out"></i>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- 页面内容 -->
+        <main class="page-content">
+            <div class="page-header">
+                <h1 class="page-title">员工管理</h1>
+                <p class="page-description">管理员工信息、部门分配、状态管理等</p>
+            </div>
+
+            <!-- 员工管理视图 -->
+            <div id="employees-view" class="view-content">
+                <!-- 员工统计信息 -->
+                <div id="employee-stats"></div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="card-title">
+                            <i class="fa fa-users"></i>
+                            员工列表
+                        </h2>
+                        <div class="flex gap-2">
+                            <button class="btn btn-primary" onclick="showEmployeeModal()">
+                                <i class="fa fa-plus"></i>
+                                新增员工
+                            </button>
+                            <button class="btn btn-outline" onclick="exportEmployees()">
+                                <i class="fa fa-download"></i>
+                                导出数据
+                            </button>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <!-- 筛选区域 -->
+                        <div class="filter-section mb-4">
+                            <div class="filter-row">
+                                <div class="filter-item">
+                                    <label class="form-label">姓名筛选</label>
+                                    <input type="text" id="employee-name-filter" class="form-input" placeholder="输入姓名搜索" onchange="filterEmployees()" onkeyup="debounceFilter('filterEmployees', 500)">
+                                </div>
+                                <div class="filter-item">
+                                    <label class="form-label">部门筛选</label>
+                                    <select id="employee-department-filter" class="form-input" onchange="filterEmployees()">
+                                        <option value="">全部部门</option>
+                                    </select>
+                                </div>
+                                <div class="filter-item">
+                                    <label class="form-label">状态筛选</label>
+                                    <select id="employee-status-filter" class="form-input" onchange="filterEmployees()">
+                                        <option value="">全部状态</option>
+                                        <option value="active">在职</option>
+                                        <option value="inactive">离职</option>
+                                        <option value="on_leave">休假</option>
+                                    </select>
+                                </div>
+                                <div class="filter-item">
+                                    <label class="form-label">性别筛选</label>
+                                    <select id="employee-gender-filter" class="form-input" onchange="filterEmployees()">
+                                        <option value="">全部性别</option>
+                                        <option value="male">男</option>
+                                        <option value="female">女</option>
+                                    </select>
+                                </div>
+                                <div class="filter-actions">
+                                    <button class="btn btn-outline btn-sm" onclick="resetEmployeeFilters()">
+                                        <i class="fa fa-refresh"></i>
+                                        重置
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="table-responsive">
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>姓名</th>
+                                        <th>年龄</th>
+                                        <th>性别</th>
+                                        <th>职位</th>
+                                        <th>部门</th>
+                                        <th>电话</th>
+                                        <th>状态</th>
+                                        <th>操作</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="employees-table-body">
+                                    <!-- 数据将通过JavaScript动态加载 -->
+                                </tbody>
+                            </table>
+                        </div>
+                        
+                        <!-- 分页组件 -->
+                        <div class="pagination-container mt-4">
+                            <div class="flex items-center justify-between">
+                                <div class="pagination-info text-sm text-gray-600">
+                                    显示第 <span id="employees-start">1</span> 到 <span id="employees-end">10</span> 条，共 <span id="employees-total">0</span> 条记录
+                                </div>
+                                <div class="pagination-controls flex items-center gap-2">
+                                    <button class="btn btn-outline btn-sm" onclick="changePage('employees', 'first')" id="employees-first-btn">
+                                        <i class="icon-double-left"></i>
+                                    </button>
+                                    <button class="btn btn-outline btn-sm" onclick="changePage('employees', 'prev')" id="employees-prev-btn">
+                                        <i class="icon-left"></i>
+                                    </button>
+                                    <div class="flex items-center gap-1">
+                                        <span class="text-sm text-gray-600">第</span>
+                                        <input type="number" id="employees-page-input" class="w-16 px-2 py-1 text-center border border-gray-300 rounded" min="1" value="1">
+                                        <span class="text-sm text-gray-600">页，共 <span id="employees-total-pages">1</span> 页</span>
+                                    </div>
+                                    <button class="btn btn-outline btn-sm" onclick="changePage('employees', 'next')" id="employees-next-btn">
+                                        <i class="icon-right"></i>
+                                    </button>
+                                    <button class="btn btn-outline btn-sm" onclick="changePage('employees', 'last')" id="employees-last-btn">
+                                        <i class="icon-double-right"></i>
+                                    </button>
+                                    <button class="btn btn-primary btn-sm" onclick="goToPage('employees')">
+                                        跳转
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 部门管理视图 -->
+            <div id="departments-view" class="view-content hidden">
+                <!-- 部门统计信息 -->
+                <div id="department-stats"></div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="card-title">
+                            <i class="fa fa-sitemap"></i>
+                            部门列表
+                        </h2>
+                        <div class="flex gap-2">
+                            <button class="btn btn-primary" onclick="showDepartmentModal()">
+                                <i class="fa fa-plus"></i>
+                                新增部门
+                            </button>
+                            <button class="btn btn-outline" onclick="exportDepartments()">
+                                <i class="fa fa-download"></i>
+                                导出数据
+                            </button>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <!-- 筛选区域 -->
+                        <div class="filter-section">
+                            <div class="filter-row">
+                                <div class="filter-item">
+                                    <label class="form-label">部门名称筛选</label>
+                                    <input type="text" id="department-name-filter" class="form-input" placeholder="输入部门名称搜索" onchange="filterDepartments()" onkeyup="debounceFilter('filterDepartments', 500)">
+                                </div>
+                                <div class="filter-actions">
+                                    <button class="btn btn-outline btn-sm" onclick="resetDepartmentFilters()">
+                                        <i class="fa fa-refresh"></i>
+                                        重置
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="table-responsive">
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>部门名称</th>
+                                        <th>部门描述</th>
+                                        <th>操作</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="departments-table-body">
+                                    <!-- 数据将通过JavaScript动态加载 -->
+                                </tbody>
+                            </table>
+                        </div>
+                        
+                        <!-- 分页组件 -->
+                        <div class="pagination-container">
+                            <div class="flex items-center justify-between">
+                                <div class="pagination-info">
+                                    显示第 <span id="departments-start">1</span> 到 <span id="departments-end">10</span> 条，共 <span id="departments-total">0</span> 条记录
+                                </div>
+                                <div class="pagination-controls">
+                                    <button class="btn btn-outline btn-sm" onclick="changePage('departments', 'first')" id="departments-first-btn">
+                                        <i class="icon-double-left"></i>
+                                    </button>
+                                    <button class="btn btn-outline btn-sm" onclick="changePage('departments', 'prev')" id="departments-prev-btn">
+                                        <i class="icon-left"></i>
+                                    </button>
+                                    <div class="flex items-center gap-1">
+                                        <span class="text-sm text-gray-600">第</span>
+                                        <input type="number" id="departments-page-input" class="w-16 px-2 py-1 text-center border border-gray-300 rounded" min="1" value="1">
+                                        <span class="text-sm text-gray-600">页，共 <span id="departments-total-pages">1</span> 页</span>
+                                    </div>
+                                    <button class="btn btn-outline btn-sm" onclick="changePage('departments', 'next')" id="departments-next-btn">
+                                        <i class="icon-right"></i>
+                                    </button>
+                                    <button class="btn btn-outline btn-sm" onclick="changePage('departments', 'last')" id="departments-last-btn">
+                                        <i class="icon-double-right"></i>
+                                    </button>
+                                    <button class="btn btn-primary btn-sm" onclick="goToPage('departments')">
+                                        跳转
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 客户管理视图 -->
+            <div id="customers-view" class="view-content hidden">
+                <!-- 客户统计信息 -->
+                <div id="customer-stats"></div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="card-title">
+                            <i class="fa fa-handshake-o"></i>
+                            客户列表
+                        </h2>
+                        <div class="flex gap-2">
+                            <button class="btn btn-primary" onclick="showCustomerModal()">
+                                <i class="fa fa-plus"></i>
+                                新增客户
+                            </button>
+                            <button class="btn btn-outline" onclick="exportCustomers()">
+                                <i class="fa fa-download"></i>
+                                导出数据
+                            </button>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <!-- 筛选区域 -->
+                        <div class="filter-section">
+                            <div class="filter-row">
+                                <div class="filter-item">
+                                    <label class="form-label">客户名称筛选</label>
+                                    <input type="text" id="customer-name-filter" class="form-input" placeholder="输入客户名称搜索" onchange="filterCustomers()" onkeyup="debounceFilter('filterCustomers', 500)">
+                                </div>
+                                <div class="filter-item">
+                                    <label class="form-label">联系人筛选</label>
+                                    <input type="text" id="customer-contact-filter" class="form-input" placeholder="输入联系人搜索" onchange="filterCustomers()" onkeyup="debounceFilter('filterCustomers', 500)">
+                                </div>
+                                <div class="filter-item">
+                                    <label class="form-label">状态筛选</label>
+                                    <select id="customer-status-filter" class="form-input" onchange="filterCustomers()">
+                                        <option value="">全部状态</option>
+                                        <option value="active">活跃</option>
+                                        <option value="inactive">非活跃</option>
+                                        <option value="potential">潜在</option>
+                                    </select>
+                                </div>
+                                <div class="filter-item">
+                                    <label class="form-label">电话筛选</label>
+                                    <input type="text" id="customer-phone-filter" class="form-input" placeholder="输入电话号码搜索" onchange="filterCustomers()" onkeyup="debounceFilter('filterCustomers', 500)">
+                                </div>
+                                <div class="filter-actions">
+                                    <button class="btn btn-outline btn-sm" onclick="resetCustomerFilters()">
+                                        <i class="fa fa-refresh"></i>
+                                        重置
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="table-responsive">
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>客户名称</th>
+                                        <th>联系人</th>
+                                        <th>电话</th>
+                                        <th>邮箱</th>
+                                        <th>状态</th>
+                                        <th>操作</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="customers-table-body">
+                                    <!-- 数据将通过JavaScript动态加载 -->
+                                </tbody>
+                            </table>
+                        </div>
+                        
+                        <!-- 分页组件 -->
+                        <div class="pagination-container">
+                            <div class="flex items-center justify-between">
+                                <div class="pagination-info">
+                                    显示第 <span id="customers-start">1</span> 到 <span id="customers-end">10</span> 条，共 <span id="customers-total">0</span> 条记录
+                                </div>
+                                <div class="pagination-controls">
+                                    <button class="btn btn-outline btn-sm" onclick="changePage('customers', 'first')" id="customers-first-btn">
+                                        <i class="icon-double-left"></i>
+                                    </button>
+                                    <button class="btn btn-outline btn-sm" onclick="changePage('customers', 'prev')" id="customers-prev-btn">
+                                        <i class="icon-left"></i>
+                                    </button>
+                                    <div class="flex items-center gap-1">
+                                        <span class="text-sm text-gray-600">第</span>
+                                        <input type="number" id="customers-page-input" class="w-16 px-2 py-1 text-center border border-gray-300 rounded" min="1" value="1">
+                                        <span class="text-sm text-gray-600">页，共 <span id="customers-total-pages">1</span> 页</span>
+                                    </div>
+                                    <button class="btn btn-outline btn-sm" onclick="changePage('customers', 'next')" id="customers-next-btn">
+                                        <i class="icon-right"></i>
+                                    </button>
+                                    <button class="btn btn-outline btn-sm" onclick="changePage('customers', 'last')" id="customers-last-btn">
+                                        <i class="icon-double-right"></i>
+                                    </button>
+                                    <button class="btn btn-primary btn-sm" onclick="goToPage('customers')">
+                                        跳转
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 订单管理视图 -->
+            <div id="orders-view" class="view-content hidden">
+                <!-- 订单统计信息 -->
+                <div id="order-stats"></div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="card-title">
+                            <i class="fa fa-shopping-cart"></i>
+                            订单列表
+                        </h2>
+                        <div class="flex gap-2">
+                            <button class="btn btn-primary" onclick="showOrderModal()">
+                                <i class="fa fa-plus"></i>
+                                新增订单
+                            </button>
+                            <button class="btn btn-outline" onclick="exportOrders()">
+                                <i class="fa fa-download"></i>
+                                导出数据
+                            </button>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <!-- 筛选区域 -->
+                        <div class="filter-section mb-4">
+                            <div class="filter-row">
+                                <div class="filter-item">
+                                    <label class="form-label">订单编号筛选</label>
+                                    <input type="text" id="order-number-filter" class="form-input" placeholder="输入订单编号搜索" onchange="filterOrders()" onkeyup="debounceFilter('filterOrders', 500)">
+                                </div>
+                                <div class="filter-item">
+                                    <label class="form-label">订单名称筛选</label>
+                                    <input type="text" id="order-name-filter" class="form-input" placeholder="输入订单名称搜索" onchange="filterOrders()" onkeyup="debounceFilter('filterOrders', 500)">
+                                </div>
+                                <div class="filter-item">
+                                    <label class="form-label">客户名称筛选</label>
+                                    <input type="text" id="order-customer-filter" class="form-input" placeholder="输入客户名称搜索" onchange="filterOrders()" onkeyup="debounceFilter('filterOrders', 500)">
+                                </div>
+                                <div class="filter-item">
+                                    <label class="form-label">订单状态筛选</label>
+                                    <select id="order-status-filter" class="form-input" onchange="filterOrders()">
+                                        <option value="">全部状态</option>
+                                        <option value="pending">待处理</option>
+                                        <option value="processing">处理中</option>
+                                        <option value="completed">已完成</option>
+                                        <option value="cancelled">已取消</option>
+                                    </select>
+                                </div>
+                                <div class="filter-item">
+                                    <label class="form-label">支付状态筛选</label>
+                                    <select id="order-payment-status-filter" class="form-input" onchange="filterOrders()">
+                                        <option value="">全部状态</option>
+                                        <option value="unpaid">未支付</option>
+                                        <option value="paid">已支付</option>
+                                        <option value="partial">部分支付</option>
+                                    </select>
+                                </div>
+                                <div class="filter-actions">
+                                    <button class="btn btn-outline btn-sm" onclick="resetOrderFilters()">
+                                        <i class="fa fa-refresh"></i>
+                                        重置
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="table-responsive">
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>订单编号</th>
+                                        <th>订单名称</th>
+                                        <th>客户名称</th>
+                                        <th>订单金额</th>
+                                        <th>订单日期</th>
+                                        <th>交付日期</th>
+                                        <th>订单状态</th>
+                                        <th>支付状态</th>
+                                        <th>操作</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="orders-table-body">
+                                    <!-- 数据将通过JavaScript动态加载 -->
+                                </tbody>
+                            </table>
+                        </div>
+                        
+                        <!-- 分页组件 -->
+                        <div class="pagination-container mt-4">
+                            <div class="flex items-center justify-between">
+                                <div class="pagination-info text-sm text-gray-600">
+                                    显示第 <span id="orders-start">1</span> 到 <span id="orders-end">10</span> 条，共 <span id="orders-total">0</span> 条记录
+                                </div>
+                                <div class="pagination-controls flex items-center gap-2">
+                                    <button class="btn btn-outline btn-sm" onclick="changePage('orders', 'first')" id="orders-first-btn">
+                                        <i class="icon-double-left"></i>
+                                    </button>
+                                    <button class="btn btn-outline btn-sm" onclick="changePage('orders', 'prev')" id="orders-prev-btn">
+                                        <i class="icon-left"></i>
+                                    </button>
+                                    <div class="flex items-center gap-1">
+                                        <span class="text-sm text-gray-600">第</span>
+                                        <input type="number" id="orders-page-input" class="w-16 px-2 py-1 text-center border border-gray-300 rounded" min="1" value="1">
+                                        <span class="text-sm text-gray-600">页，共 <span id="orders-total-pages">1</span> 页</span>
+                                    </div>
+                                    <button class="btn btn-outline btn-sm" onclick="changePage('orders', 'next')" id="orders-next-btn">
+                                        <i class="icon-right"></i>
+                                    </button>
+                                    <button class="btn btn-outline btn-sm" onclick="changePage('orders', 'last')" id="orders-last-btn">
+                                        <i class="icon-double-right"></i>
+                                    </button>
+                                    <button class="btn btn-primary btn-sm" onclick="goToPage('orders')">
+                                        跳转
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- 员工模态框 -->
+    <div id="employee-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title" id="employee-modal-title">新增员工</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <form id="employee-form">
+                <div class="form-group">
+                    <label class="form-label">姓名 <span class="text-red-500">*</span></label>
+                    <input type="text" name="name" class="form-input" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">年龄 <span class="text-red-500">*</span></label>
+                    <input type="number" name="age" class="form-input" min="18" max="100" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">性别 <span class="text-red-500">*</span></label>
+                    <select name="gender" class="form-input" required>
+                        <option value="">请选择性别</option>
+                        <option value="male">男</option>
+                        <option value="female">女</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">职位 <span class="text-red-500">*</span></label>
+                    <input type="text" name="position" class="form-input" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">部门 <span class="text-red-500">*</span></label>
+                    <select name="departmentId" class="form-input" required>
+                        <option value="">请选择部门</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">电话</label>
+                    <input type="text" name="phone" class="form-input">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">状态</label>
+                    <select name="status" class="form-input">
+                        <option value="active">在职</option>
+                        <option value="inactive">离职</option>
+                        <option value="on_leave">休假</option>
+                    </select>
+                </div>
+                <div class="flex gap-4">
+                    <button type="button" class="btn btn-outline" onclick="closeModal(document.getElementById('employee-modal'))">取消</button>
+                    <button type="submit" class="btn btn-primary">保存</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- 部门模态框 -->
+    <div id="department-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title" id="department-modal-title">新增部门</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <form id="department-form">
+                <div class="form-group">
+                    <label class="form-label">部门名称 <span class="text-red-500">*</span></label>
+                    <input type="text" name="departmentName" class="form-input" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">描述</label>
+                    <textarea name="description" class="form-input" rows="3"></textarea>
+                </div>
+                <div class="flex gap-4">
+                    <button type="button" class="btn btn-outline" onclick="closeModal(document.getElementById('department-modal'))">取消</button>
+                    <button type="submit" class="btn btn-primary">保存</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- 客户模态框 -->
+    <div id="customer-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title" id="customer-modal-title">新增客户</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <form id="customer-form">
+                <div class="form-group">
+                    <label class="form-label">客户名称 <span class="text-red-500">*</span></label>
+                    <input type="text" name="customerName" class="form-input" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">联系人</label>
+                    <input type="text" name="contactPerson" class="form-input">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">电话</label>
+                    <input type="text" name="phone" class="form-input">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">邮箱</label>
+                    <input type="email" name="email" class="form-input">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">状态</label>
+                    <select name="status" class="form-input">
+                        <option value="active">合作中</option>
+                        <option value="inactive">已终止</option>
+                        <option value="pending">洽谈中</option>
+                    </select>
+                </div>
+                <div class="flex gap-4">
+                    <button type="button" class="btn btn-outline" onclick="closeModal(document.getElementById('customer-modal'))">取消</button>
+                    <button type="submit" class="btn btn-primary">保存</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- 订单模态框 -->
+    <div id="order-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title" id="order-modal-title">新增订单</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <form id="order-form">
+                <div class="form-group">
+                    <label class="form-label">订单编号</label>
+                    <input type="text" name="orderNumber" class="form-input" placeholder="留空将自动生成">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">客户ID <span class="text-red-500">*</span></label>
+                    <input type="number" name="customerId" class="form-input" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">客户名称</label>
+                    <input type="text" name="customerName" class="form-input">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">订单名称 <span class="text-red-500">*</span></label>
+                    <input type="text" name="orderName" class="form-input" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">订单描述</label>
+                    <textarea name="description" class="form-input" rows="3"></textarea>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">订单金额 <span class="text-red-500">*</span></label>
+                    <input type="number" name="amount" class="form-input" step="0.01" min="0" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">订单日期</label>
+                    <input type="date" name="orderDate" class="form-input">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">交付日期</label>
+                    <input type="date" name="deliveryDate" class="form-input">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">订单状态</label>
+                    <select name="status" class="form-input">
+                        <option value="pending">待处理</option>
+                        <option value="processing">处理中</option>
+                        <option value="completed">已完成</option>
+                        <option value="cancelled">已取消</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">支付状态</label>
+                    <select name="paymentStatus" class="form-input">
+                        <option value="unpaid">未支付</option>
+                        <option value="paid">已支付</option>
+                        <option value="partial">部分支付</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">支付方式</label>
+                    <select name="paymentMethod" class="form-input">
+                        <option value="">请选择</option>
+                        <option value="cash">现金</option>
+                        <option value="bank_transfer">银行转账</option>
+                        <option value="credit_card">信用卡</option>
+                        <option value="alipay">支付宝</option>
+                        <option value="wechat">微信支付</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">备注</label>
+                    <textarea name="remarks" class="form-input" rows="3"></textarea>
+                </div>
+                <div class="flex gap-4">
+                    <button type="button" class="btn btn-outline" onclick="closeModal(document.getElementById('order-modal'))">取消</button>
+                    <button type="submit" class="btn btn-primary">保存</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+
+
+        <!-- 引入登录检查脚本 -->
+    <script src="js/auth-check.js"></script>
+    <!-- 引入会话管理器 -->
+    <script src="js/session-manager.js"></script>
+    <!-- 引入自定义JavaScript -->
+    <script src="js/app.js"></script>
+    
+ 
+</body>
+</html>

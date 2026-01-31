@@ -1,0 +1,98 @@
+# 项目技术与结构说明
+
+## 1. 项目概述
+这是一个基于Spring Boot的企业管理系统，提供用户认证、员工管理、部门管理和客户管理等功能。
+
+## 2. 技术栈详情
+- Spring Boot 2.7.18
+- Java 1.8
+- Spring Web
+- Spring Data JPA
+- MySQL 8.0.33
+- H2数据库（开发测试）
+- Lombok
+- Validation
+- Maven
+
+## 3. 项目目录结构
+项目采用典型的Spring Boot分层架构，主要包含以下目录：
+- config: 配置类，如WebConfig和LoginInterceptor
+- controller: 控制器类，处理HTTP请求
+- entity: 实体类，映射数据库表
+- repository: 数据访问层，提供数据库操作接口
+- service: 业务逻辑层，包含服务接口和实现
+- src/main/resources: 配置文件和静态资源
+- src/main/webapp: Web前端资源
+
+## 4. 核心功能模块
+### 4.1 用户认证模块
+- 用户登录/注册
+- 验证码验证
+- 权限控制
+
+### 4.2 员工管理模块
+- 员工信息CRUD操作
+- 员工与部门关联
+- 员工信息验证
+
+### 4.3 部门管理模块
+- 部门信息CRUD操作
+- 部门唯一性约束
+
+### 4.4 客户管理模块
+- 客户信息管理
+
+## 5. 数据库配置
+- URL: jdbc:mysql://localhost:3306/job202508
+- 用户名: root
+- 密码: 1234
+- 驱动: com.mysql.cj.jdbc.Driver
+- JPA配置: ddl-auto=update, show-sql=true
+
+## 6. 关键实体类
+### User类
+- 映射到user表
+- 包含id、username、password、fullName、email、role等字段
+- 使用JPA注解实现ORM映射
+- 包含数据验证和时间戳管理
+
+### Employee类
+- 映射到employee表
+- 包含id、name、age、gender、position、departmentId等字段
+- 实现员工基本信息管理
+
+### Department类
+- 映射到department表
+- 包含id、departmentName、description等字段
+- 实现部门信息管理
+
+## 7. 主要API接口
+### 认证接口
+- POST /api/auth/login: 用户登录
+- POST /api/auth/register: 用户注册
+
+### 员工管理接口
+通过EmployeeController提供员工CRUD操作
+
+### 部门管理接口
+通过DepartmentController提供部门CRUD操作
+
+### 客户管理接口
+通过CustomerController提供客户CRUD操作
+
+## 8. 配置文件说明
+- application.properties: 主配置文件，指定环境和基本设置
+- application-dev.properties: 开发环境配置，包含数据库连接信息
+
+## 9. 部署指南
+1. 确保MySQL数据库已安装并配置好
+2. 创建数据库job202508
+3. 使用Maven打包项目：mvn clean package
+4. 运行生成的WAR文件或使用start-app.bat脚本
+
+## 10. 项目启动方式
+- 方法1: 运行ManagementSystemApplication主类
+- 方法2: 使用Maven命令: mvn spring-boot:run
+- 方法3: 双击start-app.bat脚本
+
+访问地址: http://localhost:8080/

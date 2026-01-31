@@ -1,0 +1,175 @@
+/* 美观的箭头图标样式 - 使用CSS绘制 */
+
+/* 左箭头 */
+.icon-left::before {
+    content: "";
+    display: inline-block;
+    width: 0;
+    height: 0;
+    border-top: 5px solid transparent;
+    border-bottom: 5px solid transparent;
+    border-right: 7px solid #666;
+    vertical-align: middle;
+}
+
+/* 右箭头 */
+.icon-right::before {
+    content: "";
+    display: inline-block;
+    width: 0;
+    height: 0;
+    border-top: 5px solid transparent;
+    border-bottom: 5px solid transparent;
+    border-left: 7px solid #666;
+    vertical-align: middle;
+}
+
+/* 双左箭头 */
+.icon-double-left::before {
+    content: "";
+    display: inline-block;
+    width: 0;
+    height: 0;
+    border-top: 4px solid transparent;
+    border-bottom: 4px solid transparent;
+    border-right: 6px solid #666;
+    margin-right: 2px;
+    vertical-align: middle;
+}
+
+.icon-double-left::after {
+    content: "";
+    display: inline-block;
+    width: 0;
+    height: 0;
+    border-top: 4px solid transparent;
+    border-bottom: 4px solid transparent;
+    border-right: 6px solid #666;
+    vertical-align: middle;
+}
+
+/* 双右箭头 */
+.icon-double-right::before {
+    content: "";
+    display: inline-block;
+    width: 0;
+    height: 0;
+    border-top: 4px solid transparent;
+    border-bottom: 4px solid transparent;
+    border-left: 6px solid #666;
+    margin-left: 2px;
+    vertical-align: middle;
+}
+
+.icon-double-right::after {
+    content: "";
+    display: inline-block;
+    width: 0;
+    height: 0;
+    border-top: 4px solid transparent;
+    border-bottom: 4px solid transparent;
+    border-left: 6px solid #666;
+    vertical-align: middle;
+}
+
+/* 下箭头 */
+.icon-down::before {
+    content: "";
+    display: inline-block;
+    width: 0;
+    height: 0;
+    border-left: 5px solid transparent;
+    border-right: 5px solid transparent;
+    border-top: 7px solid #666;
+    vertical-align: middle;
+}
+
+/* 上箭头 */
+.icon-up::before {
+    content: "";
+    display: inline-block;
+    width: 0;
+    height: 0;
+    border-left: 5px solid transparent;
+    border-right: 5px solid transparent;
+    border-bottom: 7px solid #666;
+    vertical-align: middle;
+}
+
+/* 搜索图标 */
+.icon-search::before {
+    content: "🔍";
+    font-size: 14px;
+    line-height: 1;
+}
+
+/* 通知图标 */
+.icon-bell::before {
+    content: "🔔";
+    font-size: 14px;
+    line-height: 1;
+}
+
+/* 退出图标 */
+.icon-sign-out::before {
+    content: "🚪";
+    font-size: 14px;
+    line-height: 1;
+}
+
+/* 加号图标 */
+.icon-plus::before {
+    content: "+";
+    font-size: 18px;
+    font-weight: bold;
+    line-height: 1;
+}
+
+/* 下载图标 */
+.icon-download::before {
+    content: "⬇";
+    font-size: 14px;
+    line-height: 1;
+}
+
+/* 刷新图标 */
+.icon-refresh::before {
+    content: "↻";
+    font-size: 16px;
+    line-height: 1;
+}
+
+/* 用户图标 */
+.icon-users::before {
+    content: "👥";
+    font-size: 14px;
+    line-height: 1;
+}
+
+/* 部门图标 */
+.icon-sitemap::before {
+    content: "🏢";
+    font-size: 14px;
+    line-height: 1;
+}
+
+/* 客户图标 */
+.icon-handshake::before {
+    content: "🤝";
+    font-size: 14px;
+    line-height: 1;
+}
+
+/* 立方体图标 */
+.icon-cube::before {
+    content: "📦";
+    font-size: 14px;
+    line-height: 1;
+}
+
+/* 菜单图标 */
+.icon-bars::before {
+    content: "☰";
+    font-size: 16px;
+    line-height: 1;
+}

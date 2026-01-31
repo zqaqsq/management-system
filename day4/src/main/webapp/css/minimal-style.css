@@ -1,0 +1,382 @@
+/* 极简风格样式 */
+
+/* 基础样式重置 */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    line-height: 1.5;
+    color: #333;
+    background: #fafafa;
+}
+
+/* 表格极简样式 */
+.table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    border: 1px solid #ddd;
+    font-size: 14px;
+}
+
+.table thead th {
+    background: #f8f9fa;
+    color: #495057;
+    font-weight: 500;
+    padding: 12px 8px;
+    text-align: left;
+    border-bottom: 2px solid #dee2e6;
+}
+
+.table tbody tr {
+    border-bottom: 1px solid #eee;
+}
+
+.table tbody tr:hover {
+    background: #f8f9fa;
+}
+
+.table td {
+    padding: 8px;
+    vertical-align: middle;
+}
+
+/* 状态标签 */
+.status-badge, .gender-badge, .department-badge {
+    display: inline-block;
+    padding: 2px 6px;
+    border-radius: 3px;
+    font-size: 12px;
+    font-weight: 400;
+}
+
+.status-active, .status-cooperation {
+    background: #d4edda;
+    color: #155724;
+}
+
+.status-inactive, .status-terminated {
+    background: #f8d7da;
+    color: #721c24;
+}
+
+.status-on-leave, .status-negotiating {
+    background: #fff3cd;
+    color: #856404;
+}
+
+.gender-male {
+    background: #d1ecf1;
+    color: #0c5460;
+}
+
+.gender-female {
+    background: #f8d7da;
+    color: #721c24;
+}
+
+.department-badge {
+    background: #e2e3e5;
+    color: #383d41;
+}
+
+/* 操作按钮 */
+.action-buttons {
+    display: flex;
+    gap: 4px;
+}
+
+.action-btn {
+    padding: 4px 8px;
+    border: 1px solid #ddd;
+    border-radius: 3px;
+    font-size: 12px;
+    cursor: pointer;
+    background: white;
+    color: #333;
+    text-decoration: none;
+}
+
+.action-btn:hover {
+    background: #f8f9fa;
+}
+
+.action-btn-edit {
+    border-color: #007bff;
+    color: #007bff;
+}
+
+.action-btn-delete {
+    border-color: #dc3545;
+    color: #dc3545;
+}
+
+.action-btn-view {
+    border-color: #28a745;
+    color: #28a745;
+}
+
+/* 统计卡片 */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 16px;
+    margin-bottom: 20px;
+}
+
+.stat-card {
+    background: white;
+    border: 1px solid #ddd;
+    padding: 16px;
+}
+
+.stat-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+}
+
+.stat-card-title {
+    font-size: 13px;
+    color: #666;
+    font-weight: 400;
+}
+
+.stat-card-icon {
+    width: 20px;
+    height: 20px;
+    background: #e9ecef;
+    border-radius: 2px;
+}
+
+.stat-card-value {
+    font-size: 20px;
+    font-weight: 500;
+    color: #333;
+    margin-bottom: 4px;
+}
+
+.stat-card-change {
+    font-size: 11px;
+    color: #666;
+}
+
+.stat-card-change.positive {
+    color: #28a745;
+}
+
+.stat-card-change.negative {
+    color: #dc3545;
+}
+
+/* 卡片样式 */
+.card {
+    background: white;
+    border: 1px solid #ddd;
+    margin-bottom: 20px;
+}
+
+.card-header {
+    background: #f8f9fa;
+    padding: 12px 16px;
+    border-bottom: 1px solid #ddd;
+}
+
+.card-title {
+    font-size: 14px;
+    font-weight: 500;
+    color: #333;
+    margin: 0;
+}
+
+.card-body {
+    padding: 16px;
+}
+
+/* 筛选区域 */
+.filter-section {
+    background: #f8f9fa;
+    padding: 12px;
+    margin-bottom: 16px;
+    border: 1px solid #ddd;
+}
+
+.filter-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: end;
+}
+
+.filter-item {
+    flex: 1;
+    min-width: 150px;
+}
+
+.filter-item label {
+    display: block;
+    margin-bottom: 4px;
+    font-size: 13px;
+    color: #666;
+}
+
+.filter-item input,
+.filter-item select {
+    width: 100%;
+    padding: 6px 8px;
+    border: 1px solid #ddd;
+    border-radius: 3px;
+    font-size: 13px;
+}
+
+.filter-item input:focus,
+.filter-item select:focus {
+    outline: none;
+    border-color: #007bff;
+}
+
+.filter-actions {
+    display: flex;
+    gap: 8px;
+}
+
+/* 按钮样式 */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 6px 12px;
+    border: 1px solid #ddd;
+    border-radius: 3px;
+    font-size: 13px;
+    cursor: pointer;
+    background: white;
+    color: #333;
+    text-decoration: none;
+}
+
+.btn:hover {
+    background: #f8f9fa;
+}
+
+.btn-primary {
+    background: #007bff;
+    color: white;
+    border-color: #007bff;
+}
+
+.btn-primary:hover {
+    background: #0056b3;
+}
+
+.btn-outline {
+    background: white;
+    color: #333;
+    border: 1px solid #ddd;
+}
+
+.btn-danger {
+    background: #dc3545;
+    color: white;
+    border-color: #dc3545;
+}
+
+.btn-sm {
+    padding: 4px 8px;
+    font-size: 12px;
+}
+
+/* 分页组件 */
+.pagination-container {
+    background: #f8f9fa;
+    padding: 12px;
+    margin-top: 16px;
+    border: 1px solid #ddd;
+}
+
+.pagination-info {
+    color: #666;
+    font-size: 13px;
+}
+
+.pagination-controls {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.pagination-controls input {
+    width: 50px;
+    padding: 4px 6px;
+    border: 1px solid #ddd;
+    border-radius: 3px;
+    text-align: center;
+    font-size: 13px;
+}
+
+.pagination-controls input:focus {
+    outline: none;
+    border-color: #007bff;
+}
+
+/* 空数据状态 */
+.empty-state {
+    text-align: center;
+    padding: 32px 20px;
+    color: #999;
+}
+
+.empty-state-icon {
+    font-size: 32px;
+    margin-bottom: 12px;
+    opacity: 0.3;
+}
+
+.empty-state-title {
+    font-size: 14px;
+    margin-bottom: 6px;
+    color: #666;
+}
+
+.empty-state-description {
+    font-size: 12px;
+    color: #999;
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+    .stats-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+    
+    .stat-card {
+        padding: 12px;
+    }
+    
+    .filter-row {
+        flex-direction: column;
+        gap: 8px;
+    }
+    
+    .filter-item {
+        min-width: auto;
+    }
+    
+    .card-header,
+    .card-body {
+        padding: 12px;
+    }
+    
+    .pagination-container {
+        padding: 12px;
+    }
+    
+    .pagination-controls {
+        flex-wrap: wrap;
+        gap: 4px;
+    }
+}
